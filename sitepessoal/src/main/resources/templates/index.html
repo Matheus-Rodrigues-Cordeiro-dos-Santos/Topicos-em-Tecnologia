@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Site Pessoal</title>
+</head>
+<body>
+<h1>Bem-vindo ao meu site em Spring Boot!</h1>
+<p th:text="'Nome: ' + ${nome}"></p>
+<p th:text="'Curso: ' + ${curso}"></p>
+<p th:text="'Descrição: ' +${descricao}"></p>
+</body>
+</html>

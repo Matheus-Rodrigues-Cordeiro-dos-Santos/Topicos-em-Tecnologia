@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{template.html}">
+<head>
+    <title>FilmeNet</title>
+</head>
+<body>
+<div layout:fragment="conteudo">
+    <h1>Cadastro de Filmes - Exemplo</h1>
+    <form method="post"th:action="@{'/filmes/formulario'}">
+
+        <input type="hidden" name="_method" value="put" th:if="${filme!=null}">
+        <input type="hidden" name="id" th:value="${filme?.id}">
+
+        <div>
+            <label for="nome">Nome:</label>
+            <input id="nome" name="nome" th:value="${filme?.nome}">
+        </div>
+
+        <div>
+            <label for ="ano">Ano de Lançamento:</label>
+            <input id="ano" name="ano" th:value="${filme?.ano}">
+        </div>
+
+        <div>
+            <label for="genero">Gênero:</label>
+            <select id="genero" name="genero">
+                <option value="">Selecione um gênero</option>
+                <th:block th:each="gen : ${listaGenero}">
+                    <option th:value="${gen.idGenero}" th:text="${gen.nomeGenero}"></option>
+                </th:block>
+            </select>
+        </div>
+
+        <div style="display: flex; justify-content: center;">
+            <input type="submit" th:value="${filme==null}?'Cadastrar':'Atualizar'" style="width: auto;">
+            <a href="/menus/principal">Menu Principal</a>
+        </div>
+    </form>
+</div>
+</body>
+</html>

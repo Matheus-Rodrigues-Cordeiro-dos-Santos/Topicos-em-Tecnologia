@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{template.html}">
+<head>
+    <title>FilmeNet</title>
+</head>
+<body>
+<div layout:fragment="conteudo">
+    <h1>Cadastro de Generos - Exemplo</h1>
+    <form method="post"th:action="@{'/generos/formulario'}">
+        <div>
+            <label for="nomeGenero">Nome Genero:</label>
+            <input id="nomeGenero" name="nomeGenero">
+        </div>
+        <div style="display: flex; justify-content: center;">
+            <input type="submit" value="Cadastrar" style="width: auto;">
+            <a href="/menus/principal">Menu Principal</a>
+        </div>
+    </form>
+</div>
+</body>
+</html>
